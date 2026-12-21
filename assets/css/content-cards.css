@@ -1,0 +1,102 @@
+html[data-content-cards] #highlights > .container > .row {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	margin: 0;
+}
+html[data-content-cards] #highlights > .container > .row > div { width: auto; min-width: 0; padding: 0; }
+#highlights .content-card { position: relative; height: 100%; }
+
+html[data-theme] #highlights .content-card-panel {
+	--circuit-text-halo: #000;
+	position: relative;
+	min-height: 100%;
+	padding: 18px;
+	border: 1px solid #fff;
+	border-radius: 0;
+	background: #000;
+	color: #fff;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity .35s ease, visibility 0s .35s;
+}
+html[data-theme] #highlights .content-card.is-open .content-card-panel {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition-delay: 0s;
+}
+html[data-theme] #highlights .content-card-panel h3,
+html[data-theme] #highlights .content-card-panel p,
+html[data-theme] #highlights .content-card-panel a {
+	color: #fff;
+	-webkit-text-stroke: 0;
+	text-shadow: none;
+}
+html[data-theme] #highlights .content-card-panel .image {
+	border: 1px solid #fff;
+	border-radius: 0;
+	background: none;
+}
+html[data-theme] #highlights .content-card-panel .button {
+	max-width: 100%;
+	padding: 0 1.3em;
+	border-radius: 0;
+	background: #000;
+	color: #fff;
+	box-shadow: inset 0 0 0 1px #fff;
+}
+html[data-theme] #highlights .content-card-panel .button:hover { background: #191919; }
+
+html[data-theme] #highlights .content-card-trigger {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1;
+	display: block;
+	width: max-content;
+	max-width: 100%;
+	height: auto;
+	min-height: 48px;
+	padding: 13px 22px;
+	border: 1px solid #fff;
+	border-radius: 0;
+	background: #000;
+	box-shadow: none;
+	color: #fff;
+	font: 700 1.15em/1.4 Arial, sans-serif;
+	letter-spacing: .05em;
+	text-transform: none;
+	text-shadow: none;
+	opacity: 1;
+	visibility: visible;
+	cursor: pointer;
+	transition: opacity .35s ease, visibility 0s;
+}
+html[data-theme] #highlights .content-card.is-open .content-card-trigger {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition-delay: 0s, .35s;
+}
+#highlights .content-card-trigger:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+@media screen and (max-width: 980px) {
+	html[data-content-cards] #highlights > .container > .row {
+		position: relative;
+		min-height: calc(50vw + 24rem);
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: repeat(3, minmax(0, 1fr));
+		align-items: center;
+		gap: 0;
+	}
+	#highlights .content-card { position: static; height: auto; }
+	html[data-theme] #highlights .content-card-panel { position: absolute; inset: 0; width: 100%; z-index: 2; }
+	html[data-theme] #highlights .content-card-trigger { position: relative; top: auto; left: auto; margin: 0 auto; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html[data-theme] #highlights .content-card-panel,
+	html[data-theme] #highlights .content-card-trigger { transition: none; }
+}

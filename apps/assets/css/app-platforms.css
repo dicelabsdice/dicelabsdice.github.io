@@ -1,0 +1,88 @@
+/* Career's distribution badges, positioned inside each catalog card. */
+.tiles article .app-platforms {
+	position: absolute;
+	right: 16px;
+	bottom: 16px;
+	z-index: 6;
+	display: flex;
+	gap: 2px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity .3s ease-in, visibility 0s linear .3s;
+}
+body:not(.is-touch) .tiles article:hover .app-platforms,
+.tiles article:focus-within .app-platforms {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition-delay: 0s;
+}
+.app-platforms .platform-badge {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 27px;
+	height: 27px;
+	padding: 0;
+	margin: 0;
+	border: 2px solid rgb(196, 196, 196);
+	border-radius: 50%;
+	background: #000;
+	cursor: help;
+	transition: transform .2s ease, opacity .2s ease;
+}
+html[data-theme="light"] .app-platforms .platform-badge { border-color: #fff; }
+.app-platforms .platform-badge img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	object-fit: cover;
+	filter: brightness(1.2);
+}
+.app-platforms .platform-badge:hover,
+.app-platforms .platform-badge:focus-visible {
+	z-index: 1;
+	transform: scale(1.2);
+	opacity: 1;
+	border-color: #fff;
+	outline: none;
+}
+.app-platforms .badge-tooltip {
+	position: absolute;
+	bottom: calc(100% + 7px);
+	right: 0;
+	box-sizing: border-box;
+	min-width: max-content;
+	max-width: 180px;
+	padding: 4px 8px;
+	border-radius: 6px;
+	border: 1px solid rgba(255, 255, 255, .75);
+	background: rgba(0, 0, 0, .92);
+	color: #fff;
+	font: 400 .7rem/1.15 Arial, sans-serif;
+	letter-spacing: 0;
+	text-transform: none;
+	white-space: normal;
+	text-align: left;
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY(4px);
+	transition: opacity .18s ease-in-out, transform .18s ease-in-out;
+	z-index: 30;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+.app-platforms .platform-badge:hover .badge-tooltip,
+.app-platforms .platform-badge:focus-visible .badge-tooltip {
+	opacity: 1;
+	transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+	.tiles article .app-platforms,
+	.app-platforms .platform-badge,
+	.app-platforms .badge-tooltip { transition: none; }
+}

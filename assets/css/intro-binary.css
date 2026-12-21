@@ -1,0 +1,90 @@
+/* Compose in the dark palette, then apply the same theme filter as the presentation. */
+html[data-theme] #intro {
+	background: #000;
+	color: rgba(255, 255, 255, 0.75);
+	border-top-color: rgba(255, 255, 255, 0.18);
+	filter: var(--presentation-filter);
+}
+
+.intro-binary-background {
+	position: absolute;
+	inset: 0;
+	background: #000;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+#intro-binary-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+#intro > .container { position: relative; }
+
+html[data-theme] #intro > .title {
+	background: transparent;
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+html[data-theme] #intro p.style1 { color: rgba(255, 255, 255, 0.75); }
+html[data-theme] #intro p.style2 {
+	color: #fff;
+	background: #0a0a0a;
+	box-shadow: inset 0 0 1px 1px rgba(255, 255, 255, 0.2), 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+html[data-theme] #intro p.style3 { color: rgba(255, 255, 255, 0.75); }
+html[data-theme] #intro strong,
+html[data-theme] #intro b,
+html[data-theme] #intro a { color: #fff; }
+html[data-theme] #intro .button.style2 {
+	background: rgba(255, 255, 255, 0.04);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 10px 22px rgba(0, 0, 0, 0.28);
+}
+html[data-theme] #intro .button.style2:hover {
+	background: rgba(255, 255, 255, 0.1);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 12px 24px rgba(0, 0, 0, 0.32);
+}
+html[data-theme] #intro .button.style2:active { background: rgba(255, 255, 255, 0.02); }
+html[data-theme] #intro .button.style3 { background: #1b2026 url("images/overlay.png"); }
+html[data-theme] #intro .button.style3:hover { background-color: #2a3139; }
+html[data-theme] #intro .button.style3:active { background-color: #101317; }
+
+html[data-theme] #intro-binary-scale {
+	appearance: none;
+	-webkit-appearance: none;
+	display: block;
+	width: min(160px, 100%);
+	height: 2px;
+	margin: 28px auto 8px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: linear-gradient(to right, #aaa var(--binary-scale-progress, 74.747475%), #383838 var(--binary-scale-progress, 74.747475%));
+	cursor: pointer;
+}
+
+#intro-binary-scale::-webkit-slider-thumb {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 8px;
+	height: 7px;
+	border: 0;
+	border-radius: 0;
+	background: #fff;
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+	transform: translateY(-5px);
+}
+
+#intro-binary-scale::-moz-range-thumb {
+	width: 8px;
+	height: 7px;
+	border: 0;
+	border-radius: 0;
+	background: #fff;
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+	transform: translateY(-5px);
+}
+
+#intro-binary-scale:focus-visible { outline: 1px solid #777; outline-offset: 6px; }

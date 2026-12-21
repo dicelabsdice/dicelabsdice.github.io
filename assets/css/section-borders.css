@@ -1,0 +1,20 @@
+/* One solid 1px contour: side shoulders, raised sides and raised top, never its base. */
+html[data-theme] { --section-contour-ink: #fff; }
+html[data-theme="light"] { --section-contour-ink: #0a0e12; }
+html[data-theme] .section-contour-outline path,
+html[data-theme] .footer-scene-outline path {
+	stroke: var(--section-contour-ink);
+	stroke-width: 1px;
+	stroke-opacity: 1;
+	fill: none;
+}
+.section-contour-outline { bottom: auto; pointer-events: none; }
+/* Filter Welcome's art and copy independently, leaving its contour unfiltered. */
+html[data-theme] #intro { filter: none; border-top: 0; }
+html[data-theme] #intro > .title { border-color: transparent; }
+#intro > .intro-binary-background,
+#intro > .container,
+#intro > .title { filter: var(--presentation-filter); }
+/* Soften only the two bright scenes; leave the rest of the theme unchanged. */
+html[data-theme="light"] #intro > .intro-binary-background { filter: invert(1) brightness(.97); }
+html[data-theme="light"] .circuit-layer { background: #f0f0f0; }

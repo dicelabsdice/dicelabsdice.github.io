@@ -1,0 +1,71 @@
+/* Compact contact treatment shared with the new homepage, without scene changes. */
+.dice-contact-panel {
+	box-sizing: border-box;
+	width: min(588px, 100%);
+	margin: 0 auto;
+	padding: 40px 32px;
+	border: 1px solid rgba(255, 255, 255, .22);
+	border-radius: 0;
+	background: rgba(8, 8, 8, .8);
+	color: #ccc;
+	font: 400 13px/1.65 Arial, sans-serif;
+	text-align: left;
+}
+.dice-contact-panel .dice-contact-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 48px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.dice-contact-panel .dice-contact-list > li {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.dice-contact-panel .dice-contact-list svg {
+	display: block;
+	flex: 0 0 19px;
+	width: 19px;
+	height: 19px;
+	color: #fff;
+	filter: drop-shadow(0 1px 2px #000);
+}
+.dice-contact-panel .dice-contact-list a {
+	color: #ccc !important;
+	font: 400 13px/1.65 Arial, sans-serif;
+	letter-spacing: 0;
+	text-transform: none;
+	overflow-wrap: anywhere;
+	text-decoration: none;
+	border: 0;
+	box-shadow: none;
+	-webkit-text-stroke: 0;
+	text-shadow: 0 1px 3px #000;
+	transition: color .2s ease;
+}
+.dice-contact-panel .dice-contact-list a:hover { color: #fff !important; }
+.dice-contact-panel .dice-contact-list a:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+html[data-theme] #footer .shared-contact-section {
+	width: min(588px, 100%) !important;
+	flex: 0 1 588px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+.contact-spotlight .spotlight-copy { max-width: none; }
+@media screen and (max-width: 980px) {
+	.dice-contact-panel { padding: 32px; }
+	.dice-contact-panel .dice-contact-list { gap: 24px; }
+}
+@media screen and (max-width: 736px) {
+	.dice-contact-panel { padding: 28px 24px; }
+	.dice-contact-panel .dice-contact-list { grid-template-columns: minmax(0, 1fr); }
+}

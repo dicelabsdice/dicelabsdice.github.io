@@ -1,0 +1,98 @@
+/* The source experiment uses Arial for both its headings and body copy. */
+body, input, textarea, select, button { font-family: Arial, sans-serif; }
+
+.section-effect-layer {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+.section-effect-layer > canvas { display: block; width: 100%; height: 100%; }
+
+#main, #highlights { isolation: isolate; overflow: visible; }
+#main > .container, #highlights > .container { position: relative; z-index: 2; }
+#main > .title, #highlights > .title { z-index: 2; }
+html[data-theme] #main > .title,
+html[data-theme] #highlights > .title { background: transparent; }
+
+html[data-theme] #main { background: transparent; }
+html[data-theme] #main, html[data-theme] #highlights { border-top-color: transparent; }
+html[data-theme] #main > .title, html[data-theme] #highlights > .title { border-color: transparent; }
+.vision-dots-layer { background: #121212; filter: var(--presentation-filter); z-index: 0; }
+.vision-dots-layer.is-unavailable { background-image: radial-gradient(circle, rgba(255,255,255,.06) 7px, transparent 8px); background-size: 47px 47px; }
+.section-contour-outline { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.section-contour-outline path { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+html[data-theme="light"] .circuit-layer .section-contour-outline path { stroke: rgba(0,0,0,.14); }
+.vision-debris-layer { z-index: 5; }
+#main { cursor: crosshair; touch-action: pan-y; }
+.vision-word { display: inline-block; white-space: nowrap; }
+.vision-piece { display: inline-block; white-space: pre; touch-action: none; }
+.vision-piece.gone { visibility: hidden; pointer-events: none; }
+#main .feature-list h3[data-vision-icon-gone]::before { visibility: hidden; }
+#main .feature-list h3.icon { touch-action: none; }
+.vision-photo { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+#main .image.featured { position: relative; }
+
+html[data-theme] #main .vision-reset {
+	position: absolute;
+	right: 18px;
+	bottom: 16px;
+	z-index: 6;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: #888;
+	font: 23px/1 Arial, sans-serif;
+	letter-spacing: 0;
+	text-transform: none;
+	cursor: pointer;
+}
+html[data-theme] #main .vision-reset:hover { color: #fff; background: rgba(255,255,255,.06); }
+html[data-theme="light"] #main .vision-reset:hover { color: #000; background: rgba(0,0,0,.06); }
+#main .vision-reset:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+
+.circuit-layer { z-index: 0; background: #080808; }
+html[data-theme="light"] .circuit-layer { background: #f7f7f7; }
+html[data-theme="gray"] .circuit-layer { background: #202020; }
+.circuit-network {
+	display: block;
+	position: absolute;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	opacity: 1;
+}
+.circuit-network > [data-circuit-base] { opacity: .75; }
+.circuit-palette { filter: var(--presentation-filter); }
+.circuit-network[data-orientation="portrait"] { transform: translate(-50%, -50%) rotate(-90deg); }
+.circuit-vignette {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	opacity: 0;
+	pointer-events: none;
+	background: radial-gradient(ellipse 70% 76% at 50% 38%,
+		rgba(255, 30, 52, 0) 44%,
+		rgba(255, 30, 52, .08) 62%,
+		rgba(255, 30, 52, .3) 84%,
+		rgba(255, 30, 52, .52) 100%);
+	/* Keep the continuous vignette soft at the section's protruding top tab. */
+	mask-image: linear-gradient(to bottom, transparent, #000 clamp(72px, 12vh, 140px));
+}
+
+html[data-theme] #highlights { --circuit-text-halo: #000; }
+html[data-theme="light"] #highlights { --circuit-text-halo: #fff; }
+#highlights > .title,
+#highlights .highlight h3,
+#highlights .highlight p,
+#highlights .highlight a {
+	-webkit-text-stroke: 0.6px var(--circuit-text-halo);
+	paint-order: stroke fill;
+	text-shadow: 0 1px 4px var(--circuit-text-halo), 0 0 2px var(--circuit-text-halo);
+}

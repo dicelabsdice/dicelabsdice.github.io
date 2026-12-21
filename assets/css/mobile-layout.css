@@ -1,0 +1,133 @@
+/* Match the template's mobile-navigation breakpoint; desktop stays intact above it. */
+@media screen and (max-width: 980px) {
+	html[data-theme] #navPanel {
+		width: min(272px, calc(100vw - 40px));
+		transform: translateX(-100%);
+		padding: 0 12px 16px;
+		overscroll-behavior: contain;
+	}
+	body.navPanel-visible #navPanel { transform: translateX(0); }
+	body.navPanel-visible #page-wrapper,
+	body.navPanel-visible #titleBar { transform: none; }
+	.nav-panel-header {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		min-height: 56px;
+		background: #242730;
+		border-bottom: 1px solid rgba(255,255,255,.18);
+		color: #fff;
+		font: 700 12px/1.4 Arial, sans-serif;
+		letter-spacing: .12em;
+	}
+	.nav-panel-header > span { white-space: nowrap; }
+	html[data-theme] #navPanel .nav-panel-close {
+		display: inline-flex;
+		flex: 0 0 auto;
+		align-items: center;
+		gap: 7px;
+		min-width: 44px;
+		width: auto;
+		min-height: 44px;
+		height: auto;
+		margin: 0;
+		padding: 8px;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+		color: #fff;
+		font: 600 12px/1.4 Arial, sans-serif;
+		letter-spacing: .02em;
+		text-transform: none;
+	}
+	.nav-panel-close svg { width: 17px; height: 17px; flex: 0 0 17px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+	html[data-theme] #navPanel .link {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		height: auto;
+		min-height: 38px;
+		margin: 0;
+		padding: 10px 9px;
+		font: 500 12px/1.45 Arial, sans-serif;
+		letter-spacing: .065em;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	html[data-theme] #navPanel .depth-0 { font-size: 12px; font-weight: 700; }
+	#navPanel .indent-1 { width: 10px; flex: 0 0 10px; }
+	#navPanel .mobile-nav-label { min-width: 0; flex: 1; }
+	#navPanel .mobile-nav-icon {
+		display: block;
+		flex: 0 0 20px;
+		width: 20px;
+		height: 20px;
+		color: #fff;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	#navPanel .mobile-nav-icon.nav-icon-filled { fill: currentColor; stroke: none; }
+	#navPanel .mobile-nav-flag { height: 14px; object-fit: contain; }
+	#navPanel .mobile-nav-swatch {
+		flex-basis: 16px;
+		width: 16px;
+		height: 16px;
+		margin: 0 2px;
+		border: 1px solid rgba(255,255,255,.6);
+	}
+	#navPanel .mobile-nav-swatch[data-theme-choice="dark"] { background: #080808; }
+	#navPanel .mobile-nav-swatch[data-theme-choice="light"] { background: #f0f0f0; }
+	#navPanel .mobile-nav-swatch[data-theme-choice="gray"] { background: #7d8087; }
+}
+
+@media screen and (max-width: 980px) {
+	/* Center the original artwork's dice epicenter, not its old cover crop. */
+	html[data-theme] .homepage #header { height: 100svh; min-height: 560px; padding: 0; }
+	.banner-hero-plane {
+		--mobile-die-size: min(26cqw, 20cqh, 150px);
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		transform: none;
+	}
+	.banner-hero-backdrop,
+	.banner-hero-intact {
+		inset: auto;
+		left: 50%;
+		top: calc(50% - var(--mobile-die-size) * .1);
+		width: max(158cqw, 222.1042cqh);
+		height: max(88.9211cqw, 125cqh);
+		max-width: none;
+		object-fit: fill;
+		transform: translate(-68.275%, -40.4%);
+	}
+	.banner-hero-plane > .banner-hero-die-left { left: calc(50% - var(--mobile-die-size) * .6); top: calc(50% - var(--mobile-die-size) * .2); width: var(--mobile-die-size); }
+	.banner-hero-plane > .banner-hero-die-right { left: calc(50% + var(--mobile-die-size) * .6); top: 50%; width: var(--mobile-die-size); }
+	.banner-hero-logo {
+		left: 50%;
+		top: calc(50% + var(--mobile-die-size) * .7 + 24px);
+		width: min(80%, 52cqh);
+		transform: translateX(-50%);
+	}
+	html[data-theme] #intro p.style1,
+	html[data-theme] #intro p.style2,
+	html[data-theme] #intro p.style3,
+	html[data-theme] #features header h2,
+	html[data-theme] #features header p,
+	html[data-theme] #highlights .content-card-panel h3,
+	html[data-theme] #highlights .content-card-panel p {
+		text-align: justify;
+		text-justify: inter-word;
+		hyphens: auto;
+		overflow-wrap: break-word;
+	}
+}

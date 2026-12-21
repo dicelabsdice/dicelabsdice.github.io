@@ -21,6 +21,8 @@
 		es: {
 			'meta.title': 'DICE LABS',
 			'nav.home': 'Inicio',
+			'nav.open': 'Abrir men\u00fa',
+			'nav.close': 'Cerrar',
 			'nav.whatsNext': 'Visi\u00f3n',
 			'nav.keyRoutes': 'Contenido',
 			'nav.contact': 'Contacto',
@@ -38,6 +40,8 @@
 			'main.title': 'Visi\u00f3n',
 			'features.heading': 'Un dominio, m\u00faltiples frentes de trabajo',
 			'features.subheading': 'La idea es publicar piezas distintas sin mezclar sus bases.',
+			'features.destroyHeading': 'DESTRUYE ESTO',
+			'features.destroySubheading': 'DESTRUYE ESTE ABURRID\u00cdSIMO TEXTO VIBE-CODEADO',
 			'features.apps.title': 'Apps y cat\u00e1logo central',
 			'features.apps.body': 'Este sitio enlazar\u00e1 a un escaparate de apps con descargas, avisos de privacidad y p\u00e1ginas por producto.',
 			'features.landings.title': 'Landings por producto',
@@ -66,6 +70,8 @@
 		en: {
 			'meta.title': 'DICE LABS',
 			'nav.home': 'Home',
+			'nav.open': 'Open menu',
+			'nav.close': 'Close',
 			'nav.whatsNext': 'Vision',
 			'nav.keyRoutes': 'Content',
 			'nav.contact': 'Contact',
@@ -83,6 +89,8 @@
 			'main.title': 'Vision',
 			'features.heading': 'One domain, multiple work fronts',
 			'features.subheading': 'The idea is to publish distinct pieces without mixing their foundations.',
+			'features.destroyHeading': 'DESTROY THIS',
+			'features.destroySubheading': 'DESTROY THIS MIND-NUMBINGLY BORING VIBE-CODED TEXT',
 			'features.apps.title': 'Apps and central catalog',
 			'features.apps.body': 'This site links to an app catalog with downloads, privacy notices and product-specific pages.',
 			'features.landings.title': 'Product landing pages',
@@ -111,6 +119,8 @@
 		fr: {
 			'meta.title': 'DICE LABS',
 			'nav.home': 'Accueil',
+			'nav.open': 'Ouvrir le menu',
+			'nav.close': 'Fermer',
 			'nav.whatsNext': 'Vision',
 			'nav.keyRoutes': 'Contenu',
 			'nav.contact': 'Contact',
@@ -128,6 +138,8 @@
 			'main.title': 'Vision',
 			'features.heading': 'Un domaine, plusieurs fronts de travail',
 			'features.subheading': 'L\'id\u00e9e est de publier des projets distincts sans m\u00e9langer leurs bases.',
+			'features.destroyHeading': 'D\u00c9TRUIS \u00c7A',
+			'features.destroySubheading': 'D\u00c9TRUIS CE TEXTE ULTRA-ENNUYEUX VIBE-COD\u00c9',
 			'features.apps.title': 'Apps et catalogue central',
 			'features.apps.body': 'Ce site renvoie vers un catalogue d\'apps avec t\u00e9l\u00e9chargements, avis de confidentialit\u00e9 et pages par produit.',
 			'features.landings.title': 'Landings par produit',
@@ -156,6 +168,8 @@
 		de: {
 			'meta.title': 'DICE LABS',
 			'nav.home': 'Start',
+			'nav.open': 'Men\u00fc \u00f6ffnen',
+			'nav.close': 'Schlie\u00dfen',
 			'nav.whatsNext': 'Vision',
 			'nav.keyRoutes': 'Inhalte',
 			'nav.contact': 'Kontakt',
@@ -173,6 +187,8 @@
 			'main.title': 'Vision',
 			'features.heading': 'Eine Domain, mehrere Arbeitsfelder',
 			'features.subheading': 'Die Idee ist, unterschiedliche Projekte zu ver\u00f6ffentlichen, ohne ihre Grundlagen zu vermischen.',
+			'features.destroyHeading': 'ZERST\u00d6RE DAS',
+			'features.destroySubheading': 'ZERST\u00d6RE DIESEN UNFASSBAR LANGWEILIGEN VIBE-GECODETEN TEXT',
 			'features.apps.title': 'Apps und zentrales Verzeichnis',
 			'features.apps.body': 'Diese Seite f\u00fchrt zu einem App-Katalog mit Downloads, Datenschutzhinweisen und produktbezogenen Seiten.',
 			'features.landings.title': 'Produkt-Landingpages',
@@ -201,6 +217,8 @@
 		ru: {
 			'meta.title': 'DICE LABS',
 			'nav.home': '\u0413\u043b\u0430\u0432\u043d\u0430\u044f',
+			'nav.open': '\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u043c\u0435\u043d\u044e',
+			'nav.close': '\u0417\u0430\u043a\u0440\u044b\u0442\u044c',
 			'nav.whatsNext': '\u0412\u0438\u0434\u0435\u043d\u0438\u0435',
 			'nav.keyRoutes': '\u041a\u043e\u043d\u0442\u0435\u043d\u0442',
 			'nav.contact': '\u041a\u043e\u043d\u0442\u0430\u043a\u0442',
@@ -227,6 +245,8 @@
 			'features.lab.title': '\u042d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u0430\u043b\u044c\u043d\u0430\u044f \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u044f',
 			'features.lab.body': 'DICE LABS \u0442\u0430\u043a\u0436\u0435 \u043c\u043e\u0436\u0435\u0442 \u0440\u0430\u0437\u043c\u0435\u0449\u0430\u0442\u044c UI-\u0442\u0435\u0441\u0442\u044b, \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044e, \u0432\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u044b\u0435 \u0438\u0434\u0435\u0438 \u0438 \u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u044b, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0435\u0449\u0435 \u0441\u043e\u0437\u0440\u0435\u0432\u0430\u044e\u0442.',
 			'features.cta.apps': '\u041a apps',
+			'features.destroyHeading': '\u0420\u0410\u0417\u0420\u0423\u0428\u042c \u042d\u0422\u041e',
+			'features.destroySubheading': '\u0420\u0410\u0417\u0420\u0423\u0428\u042c \u042d\u0422\u041e\u0422 \u041d\u0415\u0412\u0415\u0420\u041e\u042f\u0422\u041d\u041e \u0421\u041a\u0423\u0427\u041d\u042b\u0419 \u0422\u0415\u041a\u0421\u0422, \u0421\u041e\u0417\u0414\u0410\u041d\u041d\u042b\u0419 \u0412\u0410\u0419\u0411-\u041a\u041e\u0414\u0418\u041d\u0413\u041e\u041c',
 			'features.cta.contact': '\u041a \u043a\u043e\u043d\u0442\u0430\u043a\u0442\u0430\u043c',
 			'routes.title': '\u041a\u043e\u043d\u0442\u0435\u043d\u0442',
 			'routes.kd.body': '\u041e\u0434\u0438\u043d \u0438\u0437 \u043d\u0430\u0448\u0438\u0445 \u043d\u0435\u0434\u0430\u0432\u043d\u0438\u0445 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0432 \u0434\u043b\u044f \u0430\u0432\u0442\u043e\u043c\u043e\u0431\u0438\u043b\u044c\u043d\u043e\u0439 \u0441\u0444\u0435\u0440\u044b, \u0437\u0430\u0434\u0443\u043c\u0430\u043d\u043d\u044b\u0439 \u043a\u0430\u043a \u043a\u043e\u043d\u0444\u0438\u0434\u0435\u043d\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0435 \u0442\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0440\u0435\u0448\u0435\u043d\u0438\u0435.',
@@ -307,8 +327,17 @@
 			if (catalog[key])
 				node.innerHTML = catalog[key];
 		});
+		var menuToggle = document.querySelector('#titleBar .toggle');
+		if (menuToggle) menuToggle.setAttribute('aria-label', catalog['nav.open'] || 'Menu');
 
 		updateLanguageMenuLabels();
+		document.querySelectorAll('[data-current-language-flag]').forEach(function(node) {
+			node.src = 'images/flags/' + state.language.toUpperCase() + '.webp';
+		});
+		document.querySelectorAll('.nav-control').forEach(function(node) {
+			var label = node.querySelector('.nav-label');
+			if (label) node.setAttribute('aria-label', label.textContent);
+		});
 	}
 
 	function updateLanguageMenuLabels() {
@@ -364,6 +393,49 @@
 		window.history.replaceState({}, '', url.pathname + url.search + url.hash);
 	}
 
+	function buildMobileNav() {
+		var source = document.querySelectorAll('#nav a');
+		var wrapper = document.createElement('nav');
+		wrapper.innerHTML = window.jQuery('#nav').navList();
+		wrapper.querySelectorAll('.link').forEach(function(link, index) {
+			var original = source[index];
+			var label = original.querySelector('.nav-label');
+			var language = original.getAttribute('data-language');
+			var theme = original.getAttribute('data-set-theme');
+			var icon;
+			var indent = link.querySelector('.indent-1');
+			var text = document.createElement('span');
+			text.className = 'mobile-nav-label';
+			text.textContent = (label ? label.textContent : original.textContent).trim();
+			if (language) {
+				icon = document.createElement('img');
+				icon.src = 'images/flags/' + language.toUpperCase() + '.webp';
+				icon.className = 'mobile-nav-flag';
+			} else if (theme) {
+				icon = document.createElement('span');
+				icon.className = 'mobile-nav-swatch';
+				icon.setAttribute('data-theme-choice', theme);
+			} else {
+				icon = original.querySelector('.nav-icon');
+				if (icon) icon = icon.cloneNode(true);
+				if (icon && icon.tagName.toLowerCase() === 'img') icon.classList.add('mobile-nav-flag');
+			}
+			link.textContent = '';
+			if (indent) { indent.setAttribute('aria-hidden', 'true'); link.appendChild(indent); }
+			if (icon) {
+				icon.classList.add('mobile-nav-icon');
+				icon.setAttribute('aria-hidden', 'true');
+				if (icon.tagName.toLowerCase() === 'img') icon.alt = '';
+				if (icon.tagName.toLowerCase() === 'svg') icon.setAttribute('focusable', 'false');
+				link.appendChild(icon);
+			}
+			link.appendChild(text);
+		});
+		return wrapper.innerHTML;
+	}
+	// Both the initial drawer and translated rebuilds use exactly the same icons.
+	window.DiceMobileNav = buildMobileNav;
+
 	function rebuildNavPanel() {
 		var navPanelNav;
 
@@ -375,7 +447,7 @@
 		if (!navPanelNav)
 			return;
 
-		navPanelNav.innerHTML = window.jQuery('#nav').navList();
+		navPanelNav.innerHTML = buildMobileNav();
 		syncSelectionState();
 	}
 

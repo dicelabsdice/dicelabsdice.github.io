@@ -1,0 +1,419 @@
+/* Isolated hero layers: the rest of the original template stays unchanged. */
+html[data-theme] .homepage #header {
+	background: #090c10;
+}
+
+html[data-theme="light"] .homepage #header { background: #d2d9e0; }
+html[data-theme="gray"] .homepage #header { background: #464e57; }
+
+.homepage #header::before { z-index: 1; pointer-events: none; }
+.homepage #logo { z-index: 2; }
+.homepage #nav { z-index: 3; }
+
+.hero-scene {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	container-type: size;
+}
+
+.hero-plane::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 100cqw;
+	height: 100cqh;
+	transform: translate(-50%, -50%);
+	z-index: 2;
+	background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .68));
+}
+
+html[data-theme="light"] .hero-plane::after {
+	background: linear-gradient(180deg, rgba(210, 217, 224, .6), rgba(210, 217, 224, .78));
+}
+
+html[data-theme="gray"] .hero-plane::after {
+	background: linear-gradient(180deg, rgba(70, 78, 87, .28), rgba(70, 78, 87, .42));
+}
+
+/* The original artwork is 2000 x 1125. Share its cover crop with both dice. */
+.hero-plane {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: max(100cqw, 177.777778cqh);
+	height: max(56.25cqw, 100cqh);
+	transform: translate(-50%, -50%);
+}
+
+.hero-backdrop {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	transition: opacity .5s ease;
+}
+
+html[data-theme="dark"] .hero-backdrop-dark,
+html[data-theme="light"] .hero-backdrop-light,
+html[data-theme="gray"] .hero-backdrop-gray { opacity: 1; }
+
+.hero-die {
+	position: absolute;
+	z-index: 1;
+	width: 18.2%;
+	aspect-ratio: 1;
+	transform: translate(-50%, -50%);
+}
+
+.hero-die-left { left: 39.075%; top: 48.133333%; }
+.hero-die-right { left: 61.15%; top: 54.711111%; }
+
+/* The gray dice already supply the light theme's contrast; do not wash them out. */
+html[data-theme="light"] .hero-die { z-index: 3; }
+
+.hero-die-motion {
+	position: absolute;
+	inset: 0;
+	transform-origin: 50% 50%;
+}
+
+.hero-die-left .hero-die-motion { transform: rotate(34deg); }
+
+/* Vector bounds match the original square; thicker borders grow inward only. */
+.hero-die-art {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	transition: opacity .5s ease;
+}
+
+.hero-die-gray {
+	opacity: 0;
+}
+
+html[data-theme="light"] .hero-die-white { opacity: 0; }
+html[data-theme="light"] .hero-die-gray { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+	html[data-hero-motion="pending"] .hero-plane,
+	html[data-hero-motion="pending"] #logo h1,
+	html[data-hero-motion="pending"] #logo p { opacity: 0; }
+
+	/* Override only these animations during the template's is-preload phase. */
+	html[data-hero-motion="ready"] .hero-plane {
+		animation: hero-fade-in 2.8s ease-out both !important;
+	}
+	html[data-hero-motion="ready"] .hero-die-left .hero-die-motion {
+		animation: hero-left-roll 2s .55s cubic-bezier(.2, .7, .2, 1) both !important;
+	}
+	html[data-hero-motion="ready"] .hero-die-right .hero-die-motion {
+		animation: hero-right-arrive .9s .55s ease-out both !important;
+	}
+	html[data-hero-motion="ready"] #logo h1 {
+		animation: hero-fade-in 2.4s .15s ease-out both !important;
+	}
+	html[data-hero-motion="ready"] #logo p {
+		animation: hero-fade-in 2.8s .4s ease-out both !important;
+	}
+	html[data-nav-motion="pending"] #nav,
+	html[data-nav-motion="pending"] #titleBar {
+		opacity: 0;
+		pointer-events: none;
+	}
+	html[data-nav-motion="ready"] #nav,
+	html[data-nav-motion="ready"] #titleBar {
+		animation: hero-fade-in 3.6s ease-out both !important;
+	}
+}
+
+@keyframes hero-fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+/* Same clockwise travel as Sliding Tiles; settle at the root artwork's 34deg. */
+@keyframes hero-left-roll {
+	from { opacity: 0; transform: rotate(-65deg) scale(.55); }
+	to { opacity: 1; transform: rotate(754deg) scale(1); }
+}
+
+@keyframes hero-right-arrive {
+	from { opacity: 0; transform: scale(.6); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-backdrop, .hero-die-art { transition: none; }
+}
+
+/* Experimental banner composition: the artwork and logo are masked live against the backdrop. */
+.banner-hero-plane::after { display: none; }
+
+.banner-hero-backdrop {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.banner-hero-die,
+.banner-hero-logo {
+	position: absolute;
+	mix-blend-mode: difference;
+}
+
+.banner-hero-die {
+	aspect-ratio: 1;
+	transform: translate(-50%, -50%);
+	z-index: 3;
+	pointer-events: auto;
+	cursor: pointer;
+	outline: none;
+}
+
+.banner-hero-die-left {
+	left: 60.2%;
+	top: 38%;
+	width: 13.3%;
+}
+
+.banner-hero-die-right {
+	left: 76.35%;
+	top: 42.8%;
+	width: 13.3%;
+}
+
+.banner-hero-die-motion {
+	position: absolute;
+	inset: 0;
+	transform-origin: 50% 50%;
+}
+
+.banner-hero-die-left .banner-hero-die-motion { transform: rotate(34deg); }
+.banner-hero-die-right .banner-hero-die-motion { transform: rotate(0deg); }
+.banner-hero-die:focus-visible { outline: 2px dashed white; outline-offset: 6px; }
+
+.banner-hero-die img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+}
+
+.banner-hero-logo {
+	left: 8.7%;
+	top: 49.2%;
+	width: 28.5%;
+	height: auto;
+	z-index: 3;
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+.banner-hero-logo:focus-visible { outline: 2px dashed white; outline-offset: 6px; }
+.banner-physics-layer { position: absolute; inset: 0; pointer-events: none; }
+.banner-physics-layer .banner-hero-die { cursor: grab; touch-action: none; user-select: none; }
+.banner-physics-layer .banner-hero-die.is-grabbed { cursor: grabbing; }
+.banner-hero-die img { user-select: none; -webkit-user-drag: none; }
+
+.banner-hero-scene + #logo { display: none; }
+
+/* The original first-section scene now lives behind Contact. */
+#footer {
+	position: relative;
+	overflow: hidden;
+	background: transparent !important;
+}
+
+#footer > .inner,
+#footer > .container {
+	position: relative;
+	z-index: 4;
+}
+
+#footer > .title {
+	position: absolute;
+	z-index: 4;
+}
+
+/* Give the experimental banner enough vertical room for its full artwork. */
+.homepage #header { height: 42em; }
+
+.footer-scene {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.footer-plane {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+}
+
+.footer-plane::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .68));
+}
+
+.footer-backdrop {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0;
+}
+
+html[data-theme="dark"] .footer-backdrop-dark,
+html[data-theme="light"] .footer-backdrop-light,
+html[data-theme="gray"] .footer-backdrop-gray { opacity: 1; }
+
+html[data-theme="light"] .footer-plane::after {
+	background: linear-gradient(180deg, rgba(210, 217, 224, .6), rgba(210, 217, 224, .78));
+}
+
+html[data-theme="gray"] .footer-plane::after {
+	background: linear-gradient(180deg, rgba(70, 78, 87, .28), rgba(70, 78, 87, .42));
+}
+
+.footer-die {
+	position: absolute;
+	aspect-ratio: 1;
+	transform: translate(-50%, -50%);
+	z-index: 3;
+}
+
+.footer-die-left { left: 39.075%; top: 48.133333%; width: 18.2%; }
+.footer-die-right { left: 61.15%; top: 54.711111%; width: 18.2%; }
+.footer-die-motion { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.footer-die-left .footer-die-motion { transform: rotate(34deg); }
+.footer-die-art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.footer-die-gray { opacity: 0; }
+html[data-theme="light"] .footer-die-white { opacity: 0; }
+html[data-theme="light"] .footer-die-gray { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+	html[data-hero-motion="pending"] .banner-hero-die-motion,
+	html[data-hero-motion="pending"] .banner-hero-logo,
+	html[data-hero-motion="pending"] .footer-scene { opacity: 0; }
+
+	html[data-hero-motion="ready"] .banner-hero-die-left[data-die-state="entering"] .banner-hero-die-motion,
+	html[data-hero-motion="ready"] .footer-die-left .footer-die-motion {
+		animation: hero-left-roll 2s .55s cubic-bezier(.2, .7, .2, 1) both;
+	}
+
+	html[data-hero-motion="ready"] .banner-hero-die-right[data-die-state="entering"] .banner-hero-die-motion,
+	html[data-hero-motion="ready"] .footer-die-right .footer-die-motion {
+		animation: hero-right-arrive .9s .55s ease-out both;
+	}
+
+	html[data-hero-motion="ready"] .banner-hero-logo {
+		animation: hero-fade-in 2.8s .35s ease-out both;
+	}
+
+	html[data-hero-motion="ready"] .footer-scene {
+		animation: hero-fade-in 1.4s .15s ease-out both;
+	}
+}
+
+@media screen and (max-width: 736px) {
+	.homepage #header { height: 30em; }
+	.banner-hero-logo { left: 7%; top: 48%; width: 38%; }
+	/* Keep both touch targets inside the viewport even when the backdrop is cropped. */
+	.banner-hero-die-left { left: min(61%, calc(50% + 5cqw)); top: 37%; width: min(18%, 26cqw); }
+	.banner-hero-die-right { left: min(81%, calc(50% + 35cqw)); top: 42%; width: min(18%, 26cqw); }
+	.footer-die-left { left: 35%; top: 45%; width: 25%; }
+	.footer-die-right { left: 67%; top: 54%; width: 25%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.banner-hero-die-motion,
+	.banner-hero-logo,
+	.footer-scene { opacity: 1; animation: none; }
+}
+
+/* Filter the finished composition, so live difference masks and free dice stay in sync. */
+html[data-theme="dark"] { --presentation-filter: none; }
+html[data-theme="light"] { --presentation-filter: invert(1); }
+/* Original gray artwork: charcoal near #191919 with crisp white dice. */
+html[data-theme="gray"] { --presentation-filter: contrast(0.82) brightness(1.1); }
+.banner-hero-scene { filter: var(--presentation-filter); }
+html[data-theme] .homepage #header::before {
+	filter: var(--presentation-filter);
+	opacity: 1;
+}
+
+/* Navigation palette archive (full original rules remain in dice-labs-theme.css):
+   Dark: bar rgba(5,6,8,.42), border white/.18, text white/.9;
+         dropdown rgba(10,12,16,.95), text white/.92;
+         mobile panel #242730, toggle rgba(10,12,16,.72).
+   Light: bar white/.84, border rgba(10,14,18,.16), text rgba(10,14,18,.92);
+          dropdown rgba(248,250,252,.98), selected rgba(10,14,18,.08);
+          mobile panel #edf2f6, toggle white/.92.
+   Gray: bar rgba(16,19,23,.7), border white/.16, text white/.92;
+         dropdown rgba(31,36,43,.96), mobile panel #1d2229;
+         toggle rgba(18,21,25,.78).
+   The active navigation always uses the dark palette below. */
+html[data-theme] #nav > ul {
+	background: rgba(5, 6, 8, 0.88);
+	border-color: rgba(255, 255, 255, 0.18);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+html[data-theme] #nav > ul > li { border-left-color: rgba(255, 255, 255, 0.18); }
+html[data-theme] #nav > ul > li > a,
+html[data-theme] #nav > ul > li > span {
+	color: rgba(255, 255, 255, 0.9);
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+html[data-theme] #nav > ul > li:hover > a,
+html[data-theme] #nav > ul > li.active > a,
+html[data-theme] #nav > ul > li.active > span { color: #fff; }
+html[data-theme] .dropotron {
+	background: rgba(10, 12, 16, 0.95) url("images/overlay.png");
+	color: rgba(255, 255, 255, 0.92);
+	border-color: rgba(255, 255, 255, 0.18);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 16px 36px rgba(0, 0, 0, 0.48);
+}
+html[data-theme] .dropotron a,
+html[data-theme] .dropotron span {
+	color: rgba(255, 255, 255, 0.92);
+	border-top-color: rgba(255, 255, 255, 0.15);
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+html[data-theme] .dropotron li:hover > a,
+html[data-theme] .dropotron li:hover > span { color: #fff; }
+html[data-theme] .dropotron a.is-selected,
+html[data-theme] #navPanel .link.is-selected {
+	background: rgba(255, 255, 255, 0.06);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+	color: #fff;
+}
+html[data-theme] .nav-flag { box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
+html[data-theme] #titleBar .toggle::before {
+	color: rgba(255, 255, 255, 0.92);
+	background-color: rgba(10, 12, 16, 0.92);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 10px 24px rgba(0, 0, 0, 0.36);
+}
+html[data-theme] #titleBar .toggle:active::before { background-color: rgba(92, 95, 103, 0.75); }
+html[data-theme] #navPanel {
+	background: #242730 url("images/overlay.png");
+	box-shadow: inset -3px 0 4px rgba(0, 0, 0, 0.1);
+}
+html[data-theme] #navPanel .link {
+	color: rgba(255, 255, 255, 0.5);
+	border-top-color: rgba(255, 255, 255, 0.05);
+}
+html[data-theme] #navPanel .depth-0 { color: #fff; }

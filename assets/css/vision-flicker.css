@@ -1,0 +1,19 @@
+/* Reserve the taller translation once; opacity swaps never change the layout. */
+.vision-copy-pair { display: grid; position: relative; }
+.vision-copy-pair > [data-vision-primary] { grid-area: 1 / 1; opacity: 1; }
+.vision-copy-pair > .vision-alternate {
+	grid-area: 1 / 1;
+	position: relative;
+	top: 0;
+	left: 0;
+	width: 100%;
+	opacity: 0;
+	pointer-events: none;
+	user-select: none;
+}
+#main .vision-copy-pair.is-flickering [data-vision-primary] { opacity: 0; }
+#main .vision-copy-pair.is-flickering .vision-alternate { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+	#main [data-vision-primary] { opacity: 1 !important; }
+	#main .vision-alternate { opacity: 0 !important; }
+}

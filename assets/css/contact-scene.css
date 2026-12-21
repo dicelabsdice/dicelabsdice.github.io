@@ -1,0 +1,65 @@
+html[data-theme] #footer {
+	--contact-text-outline: rgba(0, 0, 0, 0.9);
+	--contact-text-shadow: rgba(0, 0, 0, 0.9);
+	--contact-contour: #fff;
+	overflow: visible;
+	border-top-color: transparent;
+}
+
+html[data-theme="light"] #footer {
+	--contact-text-outline: rgba(255, 255, 255, 0.95);
+	--contact-text-shadow: rgba(255, 255, 255, 0.95);
+	--contact-contour: #0a0e12;
+}
+
+html[data-theme] #footer > .title {
+	background: transparent;
+	border-color: transparent;
+}
+
+.footer-scene-outline {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 4;
+	pointer-events: none;
+}
+
+.footer-scene-outline path {
+	fill: none;
+	stroke: var(--contact-contour);
+	stroke-width: 1px;
+	vector-effect: non-scaling-stroke;
+}
+
+#footer > .title,
+#footer .feature-list h3,
+#footer .feature-list p,
+#footer .feature-list a,
+#footer #copyright li {
+	-webkit-text-stroke: 0.25px var(--contact-text-outline);
+	paint-order: stroke fill;
+	text-shadow: 0 1px 2px var(--contact-text-shadow), 0 2px 6px var(--contact-text-shadow);
+}
+
+#footer .feature-list h3::before {
+	box-shadow: inset 0 0 0 1px #fff;
+	-webkit-text-stroke: 0;
+	text-shadow: none;
+}
+
+html[data-theme] #footer #copyright ul {
+	color: #fff;
+	background: rgba(0, 0, 0, 0.9);
+	font-weight: 700;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="light"] #footer #copyright ul {
+	color: #111;
+	background: rgba(255, 255, 255, 0.94);
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+#footer #copyright li { color: inherit; opacity: 1; }
