@@ -434,7 +434,10 @@
 		}, { passive: true });
 		document.addEventListener('pointermove', function(event) {
 			if (touchGesture && touchGesture.id === event.pointerId
-				&& Math.hypot(event.clientX - touchGesture.x, event.clientY - touchGesture.y) > 10) touchGesture.cancelled = true;
+				&& Math.hypot(event.clientX - touchGesture.x, event.clientY - touchGesture.y) > 10) {
+				touchGesture.cancelled = true;
+				setActive(null);
+			}
 		}, { passive: true });
 		document.addEventListener('pointercancel', function() {
 			if (touchGesture) touchGesture.cancelled = true;
@@ -459,10 +462,12 @@
 			}
 		}, true);
 		window.addEventListener('scroll', function() {
-			if (!touchMode) return;
-			if (touchGesture) touchGesture.cancelled = true;
+			// Focus/viewport adjustments after a tap are not a new scrolling gesture.
+			if (!touchMode || !touchGesture) return;
+			touchGesture.cancelled = true;
 			setActive(null);
 		}, { passive: true });
+		window.addEventListener('wheel', function() { if (touchMode) setActive(null); }, { passive: true });
 		window.addEventListener('blur', function() { setActive(null); });
 		document.addEventListener('visibilitychange', function() {
 			if (document.hidden) setActive(null);
