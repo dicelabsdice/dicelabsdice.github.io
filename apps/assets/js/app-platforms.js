@@ -1,11 +1,11 @@
 (function () {
 	'use strict';
 	const descriptions = {
-		es: ['Disponible en Google Play', 'Disponible en Microsoft Store', 'Disponible en web'],
-		en: ['Available on Google Play', 'Available on Microsoft Store', 'Available on the web'],
-		fr: ['Disponible sur Google Play', 'Disponible sur Microsoft Store', 'Disponible sur le web'],
-		de: ['Bei Google Play verf\u00fcgbar', 'Im Microsoft Store verf\u00fcgbar', 'Im Web verf\u00fcgbar'],
-		ru: ['\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e \u0432 Google Play', '\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e \u0432 Microsoft Store', '\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e \u0432 \u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442\u0435']
+		es: ['Disponible en Google Play', 'Disponible en Microsoft Store', 'Demo disponible en web'],
+		en: ['Available on Google Play', 'Available on Microsoft Store', 'Demo available on the web'],
+		fr: ['Disponible sur Google Play', 'Disponible sur Microsoft Store', 'D\u00e9mo disponible sur le web'],
+		de: ['Bei Google Play verf\u00fcgbar', 'Im Microsoft Store verf\u00fcgbar', 'Demo im Web verf\u00fcgbar'],
+		ru: ['\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e \u0432 Google Play', '\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e \u0432 Microsoft Store', '\u0414\u0435\u043c\u043e\u0432\u0435\u0440\u0441\u0438\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430 \u0432 \u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442\u0435']
 	};
 	const platforms = ['googleplay', 'microsoftstore', 'web'];
 	const badges = [];

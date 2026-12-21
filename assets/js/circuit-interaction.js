@@ -139,6 +139,7 @@
 				affected.add(route.b);
 				for (const packet of getActive()) if (!packet.broken && packet.route === route) drop(packet);
 			}
+			if (mux) affected.add(mux);
 			for (const item of affected) hurtBlock(item);
 			sadFace();
 			const vignette = document.createElement('div');
