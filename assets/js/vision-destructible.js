@@ -22,6 +22,7 @@
 	const mouse = { x: 0, y: 0, active: false, pressed: false };
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 	let previous = null, gestureId = null, visible = false, frameId = 0, last = performance.now();
+	let tapGesture = null;
 	const contour = DiceSectionContour.mount(section, [dots.layer, debris.layer], next => {
 		geometry = next;
 		section.style.setProperty('--vision-next-tab-height', (next.notch ? next.height - next.notch.top : 0) + 'px');
@@ -194,12 +195,16 @@
 	}
 	function release() {
 		const id = gestureId;
-		gestureId = null; mouse.pressed = false; previous = null;
+		gestureId = null; tapGesture = null; mouse.pressed = false; previous = null;
 		if (id !== null && section.hasPointerCapture(id)) section.releasePointerCapture(id);
 	}
 	function move(event) {
 		const point = contour.point(event.clientX, event.clientY);
 		mouse.x = point.x; mouse.y = point.y; mouse.active = true;
+		if (tapGesture && event.pointerId === tapGesture.id) {
+			if (Math.hypot(event.clientX - tapGesture.x, event.clientY - tapGesture.y) > 10) tapGesture.cancelled = true;
+			return;
+		}
 		if (event.pointerType === 'mouse' && !(event.buttons & 1)) release();
 		if (!mouse.pressed) return;
 		if (event.pointerId !== gestureId) return;
@@ -210,12 +215,18 @@
 		previous = { x: event.clientX, y: event.clientY };
 	}
 	section.addEventListener('pointerdown', event => {
+		if (event.isPrimary === false) { release(); return; }
 		if (event.button !== 0 || event.target.closest('a,button,input,textarea,select')) return;
 		if (gestureId !== null) return;
 		const piece = event.target.closest('.vision-piece');
 		const primary = piece && piece.closest('[data-vision-primary]');
 		if (primary && Number(getComputedStyle(primary).opacity) < .1) return;
 		if (!piece && !event.target.closest('.vision-photo,.feature-list h3.icon')) return;
+		if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+			// Wait for a stationary tap; never capture or cancel native touch scrolling.
+			tapGesture = { id: event.pointerId, x: event.clientX, y: event.clientY, time: performance.now(), cancelled: false };
+			return;
+		}
 		event.preventDefault(); mouse.pressed = true;
 		gestureId = event.pointerId;
 		section.setPointerCapture(event.pointerId);
@@ -223,7 +234,13 @@
 		move(event); destroyAt(event.clientX, event.clientY);
 	});
 	section.addEventListener('pointermove', move);
-	window.addEventListener('pointerup', release);
+	window.addEventListener('pointerup', event => {
+		const tap = tapGesture;
+		if (tap && event.pointerId !== tap.id) return;
+		if (tap && !tap.cancelled && performance.now() - tap.time <= 600
+			&& Math.hypot(event.clientX - tap.x, event.clientY - tap.y) <= 10) destroyAt(event.clientX, event.clientY);
+		release();
+	});
 	section.addEventListener('pointercancel', () => { release(); mouse.active = false; });
 	section.addEventListener('lostpointercapture', release);
 	section.addEventListener('pointerleave', () => { mouse.active = false; release(); });

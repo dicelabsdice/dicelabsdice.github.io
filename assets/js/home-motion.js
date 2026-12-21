@@ -265,6 +265,9 @@
 
 	async function prepare() {
 		var header = document.getElementById('header');
+		header.addEventListener('contextmenu', function (event) {
+			if (event.target.closest('.banner-hero-die')) event.preventDefault();
+		});
 		var navigation = Array.from(document.querySelectorAll('#nav, #titleBar'));
 		navigation.forEach(function (element) { element.inert = true; });
 		var controllers = Array.from(header.querySelectorAll('.banner-hero-die')).map(createDie);

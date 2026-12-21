@@ -354,44 +354,124 @@
 	}
 
 	function wireCardPreviews() {
-		if (!window.matchMedia('(hover: hover)').matches)
-			return;
+		var cards = Array.from(document.querySelectorAll('.app-card'));
+		var previews = new Map();
+		var activeCard = null;
+		var touchGesture = null;
+		var keyboardMode = false;
+		var touchMode = false;
 
-		document.querySelectorAll('.app-card[data-preview-src]').forEach(function(card) {
+		cards.forEach(function(card) {
 			var source = (card.getAttribute('data-preview-src') || '').trim();
 			var imageContainer = card.querySelector('.image');
-			var preview;
-			var previewImages;
-			var clearTimer;
-
-			if (!source || !imageContainer)
-				return;
-
-			preview = document.createElement('span');
+			if (!source || !imageContainer) return;
+			var preview = document.createElement('span');
 			preview.className = 'tile-preview';
 			preview.setAttribute('aria-hidden', 'true');
 			preview.innerHTML = '<img class="tile-preview-blur" alt=""><img class="tile-preview-main" alt="">';
 			imageContainer.appendChild(preview);
-			previewImages = preview.querySelectorAll('img');
+			previews.set(card, { source: source, images: preview.querySelectorAll('img'), timer: null });
 			card.classList.add('has-preview');
+		});
 
-			card.addEventListener('pointerenter', function() {
-				window.clearTimeout(clearTimer);
-				previewImages.forEach(function(image) {
-					if (!image.getAttribute('src'))
-						image.setAttribute('src', source);
+		function setActive(next) {
+			if (activeCard === next) return;
+			if (activeCard) {
+				var old = activeCard;
+				old.classList.remove('is-card-active');
+				var previous = previews.get(old);
+				if (previous) {
+					window.clearTimeout(previous.timer);
+					// Keep the GIF mounted throughout fade-out; never expose an empty img.
+					previous.timer = window.setTimeout(function() {
+						previous.images.forEach(function(image) { image.removeAttribute('src'); });
+					}, 350);
+				}
+			}
+			activeCard = next;
+			if (!next) return;
+			var preview = previews.get(next);
+			if (preview) {
+				window.clearTimeout(preview.timer);
+				preview.images.forEach(function(image) {
+					if (!image.getAttribute('src')) image.setAttribute('src', preview.source);
 				});
-			});
+			}
+			next.classList.add('is-card-active');
+		}
 
-			card.addEventListener('pointerleave', function() {
-				// Wait for the fade-out so browsers never render a broken-image glyph.
-				clearTimer = window.setTimeout(function() {
-					previewImages.forEach(function(image) {
-						image.removeAttribute('src');
-					});
-				}, 350);
+		cards.forEach(function(card) {
+			card.addEventListener('pointerenter', function(event) {
+				if (event.pointerType === 'mouse') { touchMode = false; setActive(card); }
+			});
+			card.addEventListener('pointermove', function(event) {
+				if (event.pointerType === 'mouse' && activeCard !== card) { touchMode = false; setActive(card); }
+			});
+			card.addEventListener('pointerleave', function(event) {
+				if (event.pointerType === 'mouse' && activeCard === card) setActive(null);
+			});
+			card.addEventListener('focusin', function() {
+				if (keyboardMode) setActive(card);
+			});
+			card.addEventListener('focusout', function(event) {
+				if (!card.contains(event.relatedTarget) && activeCard === card) setActive(null);
 			});
 		});
+		document.addEventListener('keydown', function(event) {
+			if (event.key === 'Tab') { keyboardMode = true; touchMode = false; }
+			if (event.key === 'Escape') setActive(null);
+		});
+		document.addEventListener('pointerdown', function(event) {
+			keyboardMode = false;
+			touchMode = event.pointerType === 'touch' || event.pointerType === 'pen';
+			var card = event.target.closest('.app-card');
+			if (!card || event.isPrimary === false) {
+				setActive(null);
+				touchGesture = null;
+				return;
+			}
+			if (touchMode) touchGesture = { id: event.pointerId, card: card, x: event.clientX, y: event.clientY, time: performance.now(), cancelled: false };
+		}, { passive: true });
+		document.addEventListener('pointermove', function(event) {
+			if (touchGesture && touchGesture.id === event.pointerId
+				&& Math.hypot(event.clientX - touchGesture.x, event.clientY - touchGesture.y) > 10) touchGesture.cancelled = true;
+		}, { passive: true });
+		document.addEventListener('pointercancel', function() {
+			if (touchGesture) touchGesture.cancelled = true;
+			if (touchMode) setActive(null);
+		}, { passive: true });
+		document.addEventListener('click', function(event) {
+			var link = event.target.closest('a.app-link');
+			if (!link || !touchMode || !touchGesture || link.closest('.app-card') !== touchGesture.card) return;
+			var gesture = touchGesture;
+			touchGesture = null;
+			if (gesture.cancelled || performance.now() - gesture.time > 600) {
+				event.preventDefault();
+				return;
+			}
+			// First tap previews; the second follows the original product link.
+			if (activeCard !== gesture.card) {
+				event.preventDefault();
+				setActive(gesture.card);
+			} else if (link.getAttribute('href') === '#') {
+				event.preventDefault();
+				setActive(null);
+			}
+		}, true);
+		window.addEventListener('scroll', function() {
+			if (!touchMode) return;
+			if (touchGesture) touchGesture.cancelled = true;
+			setActive(null);
+		}, { passive: true });
+		window.addEventListener('blur', function() { setActive(null); });
+		document.addEventListener('visibilitychange', function() {
+			if (document.hidden) setActive(null);
+		});
+		// A restored page can already be under a stationary cursor before listeners attach.
+		if (window.matchMedia('(any-hover: hover)').matches) {
+			var hovered = cards.find(function(card) { return card.matches(':hover'); });
+			if (hovered) setActive(hovered);
+		}
 	}
 
 	getInitialState();
