@@ -33,8 +33,9 @@
 			'theme.gray': 'Gris',
 			'intro.title': 'Bienvenido',
 			'intro.lead': 'Laboratorio digital independiente para apps, sitios y herramientas creativas.',
-			'intro.headline': 'DICE LABS construye<br class="mobile-hide" />apps, landings y experimentos digitales',
-			'intro.body': 'Este dominio ser\u00e1 el punto de encuentro para piezas digitales que pueden crecer y evolucionar de forma independiente: aplicaciones para <strong>Android</strong>, aplicaciones para <strong>Windows</strong>, aplicaciones <strong>web</strong>, landing pages, publicaciones, experimentos y documentaciones. Sus canales de distribuci\u00f3n y acceso vivir\u00e1n dentro de <strong>dice-labs.com</strong>. La demo de la primera pieza ya est\u00e1 en l\u00ednea y el resto tambi\u00e9n ir\u00e1 creciendo desde aqu\u00ed.',
+			'intro.verb': 'construye',
+			'intro.headline': 'apps, landings y <span class="intro-outline">experimentos digitales</span>',
+			'intro.body': 'Apps para <strong>Android</strong>, <strong>Windows</strong> y <strong>web</strong>, landings y herramientas creativas. Cada proyecto tiene su propio espacio; aqu\u00ed encontrar\u00e1s sus descargas, demos y documentaci\u00f3n.',
 			'intro.primary': 'Ver demo 1&deg; juego',
 			'intro.secondary': 'Explorar visi\u00f3n',
 			'main.title': 'Visi\u00f3n',
@@ -82,8 +83,9 @@
 			'theme.gray': 'Gray',
 			'intro.title': 'Welcome',
 			'intro.lead': 'Independent digital lab for apps, sites and creative tools.',
-			'intro.headline': 'DICE LABS builds<br class="mobile-hide" />apps, landing pages and digital experiments',
-			'intro.body': 'This domain will be the meeting point for digital pieces that can grow and evolve independently: <strong>Android</strong> apps, <strong>Windows</strong> apps, <strong>web</strong> apps, landing pages, publications, experiments and documentation. Their distribution channels and access points will live inside <strong>dice-labs.com</strong>. The first piece demo is already online and the rest will keep growing from here.',
+			'intro.verb': 'builds',
+			'intro.headline': 'apps, landing pages and <span class="intro-outline">digital experiments</span>',
+			'intro.body': 'Apps for <strong>Android</strong>, <strong>Windows</strong> and the <strong>web</strong>, landing pages and creative tools. Each project has its own space, with downloads, demos and documentation gathered here.',
 			'intro.primary': 'See 1st game demo',
 			'intro.secondary': 'Explore the vision',
 			'main.title': 'Vision',
@@ -131,8 +133,9 @@
 			'theme.gray': 'Gris',
 			'intro.title': 'Bienvenue',
 			'intro.lead': 'Laboratoire num\u00e9rique ind\u00e9pendant pour apps, sites et outils cr\u00e9atifs.',
-			'intro.headline': 'DICE LABS construit<br class="mobile-hide" />des apps, des landing pages et des exp\u00e9riences num\u00e9riques',
-			'intro.body': 'Ce domaine sera le point de rencontre de pi\u00e8ces num\u00e9riques capables de grandir et d\'\u00e9voluer de mani\u00e8re ind\u00e9pendante : applications <strong>Android</strong>, applications <strong>Windows</strong>, applications <strong>web</strong>, landing pages, publications, exp\u00e9riences et documentations. Leurs canaux de diffusion et d\'acc\u00e8s vivront dans <strong>dice-labs.com</strong>. La d\u00e9mo de la premi\u00e8re pi\u00e8ce est d\u00e9j\u00e0 en ligne et le reste continuera \u00e0 grandir depuis ici.',
+			'intro.verb': 'construit',
+			'intro.headline': 'des apps, des landing pages et des <span class="intro-outline">exp\u00e9riences num\u00e9riques</span>',
+			'intro.body': 'Des apps pour <strong>Android</strong>, <strong>Windows</strong> et le <strong>web</strong>, des landing pages et des outils cr\u00e9atifs. Chaque projet a son propre espace ; retrouvez ici ses t\u00e9l\u00e9chargements, d\u00e9mos et documentation.',
 			'intro.primary': 'Voir la d\u00e9mo du 1er jeu',
 			'intro.secondary': 'Explorer la vision',
 			'main.title': 'Vision',
@@ -180,8 +183,9 @@
 			'theme.gray': 'Grau',
 			'intro.title': 'Willkommen',
 			'intro.lead': 'Unabh\u00e4ngiges digitales Labor f\u00fcr Apps, Websites und kreative Werkzeuge.',
-			'intro.headline': 'DICE LABS entwickelt<br class="mobile-hide" />Apps, Landingpages und digitale Experimente',
-			'intro.body': 'Diese Domain wird der Treffpunkt f\u00fcr digitale Projekte sein, die unabh\u00e4ngig wachsen und sich weiterentwickeln k\u00f6nnen: <strong>Android</strong>-Apps, <strong>Windows</strong>-Apps, <strong>Web</strong>-Apps, Landingpages, Ver\u00f6ffentlichungen, Experimente und Dokumentationen. Ihre Vertriebswege und Zugriffspunkte werden innerhalb von <strong>dice-labs.com</strong> leben. Die Demo des ersten Bausteins ist bereits online und der Rest wird von hier aus weiter wachsen.',
+			'intro.verb': 'entwickelt',
+			'intro.headline': 'Apps, Landingpages und <span class="intro-outline">digitale Experimente</span>',
+			'intro.body': 'Apps f\u00fcr <strong>Android</strong>, <strong>Windows</strong> und das <strong>Web</strong>, Landingpages und kreative Werkzeuge. Jedes Projekt hat seinen eigenen Bereich; Downloads, Demos und Dokumentation sind hier geb\u00fcndelt.',
 			'intro.primary': 'Demo des 1. Spiels ansehen',
 			'intro.secondary': 'Vision erkunden',
 			'main.title': 'Vision',
@@ -229,8 +233,9 @@
 			'theme.gray': '\u0421\u0435\u0440\u0430\u044f',
 			'intro.title': '\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c',
 			'intro.lead': '\u041d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u0430\u044f \u0446\u0438\u0444\u0440\u043e\u0432\u0430\u044f \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u044f \u0434\u043b\u044f apps, \u0441\u0430\u0439\u0442\u043e\u0432 \u0438 \u043a\u0440\u0435\u0430\u0442\u0438\u0432\u043d\u044b\u0445 \u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u043e\u0432.',
-			'intro.headline': 'DICE LABS \u0441\u043e\u0437\u0434\u0430\u0435\u0442<br class="mobile-hide" />apps, landing pages \u0438 \u0446\u0438\u0444\u0440\u043e\u0432\u044b\u0435 \u044d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u044b',
-			'intro.body': '\u042d\u0442\u043e\u0442 \u0434\u043e\u043c\u0435\u043d \u0441\u0442\u0430\u043d\u0435\u0442 \u0442\u043e\u0447\u043a\u043e\u0439 \u0432\u0441\u0442\u0440\u0435\u0447\u0438 \u0434\u043b\u044f \u0446\u0438\u0444\u0440\u043e\u0432\u044b\u0445 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0432, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u043c\u043e\u0433\u0443\u0442 \u0440\u0430\u0441\u0442\u0438 \u0438 \u0440\u0430\u0437\u0432\u0438\u0432\u0430\u0442\u044c\u0441\u044f \u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e: \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u0434\u043b\u044f <strong>Android</strong>, \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u0434\u043b\u044f <strong>Windows</strong>, <strong>web</strong>-\u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f, landing pages, \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0438, \u044d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u044b \u0438 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u0446\u0438\u044f. \u0418\u0445 \u043a\u0430\u043d\u0430\u043b\u044b \u0440\u0430\u0441\u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0435\u043d\u0438\u044f \u0438 \u0442\u043e\u0447\u043a\u0438 \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u0431\u0443\u0434\u0443\u0442 \u0436\u0438\u0442\u044c \u0432\u043d\u0443\u0442\u0440\u0438 <strong>dice-labs.com</strong>. \u0414\u0435\u043c\u043e \u043f\u0435\u0440\u0432\u043e\u0439 \u0447\u0430\u0441\u0442\u0438 \u0443\u0436\u0435 \u0432 \u0441\u0435\u0442\u0438, \u0430 \u0432\u0441\u0435 \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u043e\u0435 \u0431\u0443\u0434\u0435\u0442 \u0440\u0430\u0441\u0442\u0438 \u043e\u0442\u0441\u044e\u0434\u0430.',
+			'intro.verb': '\u0441\u043e\u0437\u0434\u0430\u0451\u0442',
+			'intro.headline': '\u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f, \u043b\u0435\u043d\u0434\u0438\u043d\u0433\u0438 \u0438 <span class="intro-outline">\u0446\u0438\u0444\u0440\u043e\u0432\u044b\u0435 \u044d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u044b</span>',
+			'intro.body': '\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u0434\u043b\u044f <strong>Android</strong>, <strong>Windows</strong> \u0438 <strong>\u0432\u0435\u0431\u0430</strong>, \u043b\u0435\u043d\u0434\u0438\u043d\u0433\u0438 \u0438 \u0442\u0432\u043e\u0440\u0447\u0435\u0441\u043a\u0438\u0435 \u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u044b. \u0423 \u043a\u0430\u0436\u0434\u043e\u0433\u043e \u043f\u0440\u043e\u0435\u043a\u0442\u0430 \u0441\u0432\u043e\u0439 \u0440\u0430\u0437\u0434\u0435\u043b; \u0437\u0434\u0435\u0441\u044c \u0441\u043e\u0431\u0440\u0430\u043d\u044b \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438, \u0434\u0435\u043c\u043e\u0432\u0435\u0440\u0441\u0438\u0438 \u0438 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u0446\u0438\u044f.',
 			'intro.primary': '\u0414\u0435\u043c\u043e \u043f\u0435\u0440\u0432\u043e\u0439 \u0438\u0433\u0440\u044b',
 			'intro.secondary': '\u0418\u0437\u0443\u0447\u0438\u0442\u044c \u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044e',
 			'main.title': '\u0412\u0438\u0434\u0435\u043d\u0438\u0435',
@@ -394,9 +399,9 @@
 	}
 
 	function buildMobileNav() {
-		var source = document.querySelectorAll('#nav a');
+		var source = document.querySelectorAll('#nav > ul a');
 		var wrapper = document.createElement('nav');
-		wrapper.innerHTML = window.jQuery('#nav').navList();
+		wrapper.innerHTML = window.jQuery('#nav > ul').navList();
 		wrapper.querySelectorAll('.link').forEach(function(link, index) {
 			var original = source[index];
 			var label = original.querySelector('.nav-label');

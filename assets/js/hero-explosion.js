@@ -7,6 +7,8 @@
 	const svgNS = 'http://www.w3.org/2000/svg';
 	const maxDuration = 30000;
 	const titleCrossingLimit = maxDuration * .3;
+	const titleClearance = 35;
+	const escapingShapeRatio = .45;
 
 	function artwork(kind, hollow) {
 		if (kind === 'digit') return null;
@@ -82,8 +84,16 @@
 		// Rotated/scaled bounding boxes protect the full shape, not just its center.
 		const halfX = (Math.abs(Math.cos(angle)) * width + Math.abs(Math.sin(angle)) * height) / 2 + 2;
 		const halfY = (Math.abs(Math.sin(angle)) * width + Math.abs(Math.cos(angle)) * height) / 2 + 2;
-		const left = titleBox.left - sceneBox.left - 5, right = titleBox.right - sceneBox.left + 5;
-		const top = titleBox.top - sceneBox.top - 5, bottom = titleBox.bottom - sceneBox.top + 5;
+		if (record.escape) {
+			// Extend the sampled ray until the whole rotated shape clears the scene.
+			const padding = titleClearance + 8;
+			const exitX = dx > 0 ? (sceneBox.width + halfX + padding - originX) / dx : dx < 0 ? (-halfX - padding - originX) / dx : Infinity;
+			const exitY = dy > 0 ? (sceneBox.height + halfY + padding - originY) / dy : dy < 0 ? (-halfY - padding - originY) / dy : Infinity;
+			const distance = Math.min(exitX, exitY);
+			x = originX + dx * distance; y = originY + dy * distance;
+		}
+		const left = titleBox.left - sceneBox.left - titleClearance, right = titleBox.right - sceneBox.left + titleClearance;
+		const top = titleBox.top - sceneBox.top - titleClearance, bottom = titleBox.bottom - sceneBox.top + titleClearance;
 		if (x + halfX > left && x - halfX < right && y + halfY > top && y - halfY < bottom) {
 			if (needle) {
 				// Keep its straight radial path when clearing the title, so the tip never turns.
@@ -108,8 +118,8 @@
 		const unit = Math.max(sceneBox.width / 1672, sceneBox.height / 941);
 		const width = record.width * unit, height = record.height * unit;
 		const startX = record.originX * sceneBox.width, startY = record.originY * sceneBox.height;
-		const left = titleBox.left - sceneBox.left - 5, right = titleBox.right - sceneBox.left + 5;
-		const top = titleBox.top - sceneBox.top - 5, bottom = titleBox.bottom - sceneBox.top + 5;
+		const left = titleBox.left - sceneBox.left - titleClearance, right = titleBox.right - sceneBox.left + titleClearance;
+		const top = titleBox.top - sceneBox.top - titleClearance, bottom = titleBox.bottom - sceneBox.top + titleClearance;
 		const spin = (record.angle - record.startAngle) * Math.PI / 180;
 		const steps = Math.max(32, Math.ceil(Math.abs(spin) / (Math.PI / 60)));
 		let crosses = false;
@@ -222,6 +232,13 @@
 			const count = center.scene.width <= 736 ? 32 : 52;
 			const extraCount = center.scene.width <= 736 ? 3 : 4;
 			const kinds = ['square', 'rhombus', 'triangle', 'shard', 'needle', 'outline', 'digit'];
+			const shapes = Array.from({ length: count + extraCount }, (_, index) => index)
+				.filter(index => !['needle', 'digit'].includes(kinds[index % kinds.length]));
+			for (let i = shapes.length - 1; i > 0; i--) {
+				const j = Math.floor(Math.random() * (i + 1));
+				[shapes[i], shapes[j]] = [shapes[j], shapes[i]];
+			}
+			const escaping = new Set(shapes.slice(0, Math.round(shapes.length * escapingShapeRatio)));
 			const titleBox = header.querySelector('.banner-hero-logo').getBoundingClientRect();
 			for (let i = 0; i < count + extraCount; i++) {
 				const kind = kinds[i % kinds.length];
@@ -230,6 +247,7 @@
 				node.setAttribute('aria-hidden','true');
 				node.dataset.kind = kind;
 				node.dataset.flight = i < count ? 'original' : 'extra';
+				node.dataset.escape = String(escaping.has(i));
 				const width = kind === 'needle' ? random(45, 120) : random(9, 30);
 				const height = kind === 'needle' ? random(1.5, 3.5) : kind === 'shard' ? width * .45 : width;
 				const hollow = kind === 'needle' && Math.floor(i / kinds.length) % 2 === 0;
@@ -241,14 +259,14 @@
 				node.style.top = center.v * 100 + '%';
 				if (kind === 'digit') node.textContent = Math.random() < .5 ? '0' : '1';
 				else node.appendChild(artwork(kind, hollow));
-				// Most destinations lie inside the scene; one in six escapes its perimeter.
+				// Preserve the original sampler and special-type exits; ordinary shapes use a quota.
 				let targetX, targetY, distance, attempts = 0;
 				if (i < count) {
 					do {
 						targetX = random(.03, .97); targetY = random(.05, .95);
 						distance = Math.hypot(targetX - center.u, targetY - center.v);
 					} while (distance < .22 && ++attempts < 20);
-					if (i % 6 === 0) {
+					if (i % 6 === 0 && (kind === 'needle' || kind === 'digit')) {
 						const angle = random(0, Math.PI * 2);
 						targetX = center.u + Math.cos(angle) * 1.3;
 						targetY = center.v + Math.sin(angle) * 1.3;
@@ -262,7 +280,7 @@
 				const scale = random(1, 3);
 				const duration = Math.random() < .45 ? random(24000, maxDuration) : random(2000, maxDuration);
 				const start = 'translate(-50%, -50%) rotate(' + rotation + 'deg) scale(1)';
-				const record = { node, width, height, scale, startAngle: rotation, angle: rotation + spin, targetX, targetY, originX: center.u, originY: center.v, start, duration, animation: null };
+				const record = { node, width, height, scale, escape: escaping.has(i), startAngle: rotation, angle: rotation + spin, targetX, targetY, originX: center.u, originY: center.v, start, duration, animation: null };
 				record.finish = safeDestination(record, center.scene, titleBox);
 				limitTitleCrossing(record, center.scene, titleBox);
 				records.push(record);

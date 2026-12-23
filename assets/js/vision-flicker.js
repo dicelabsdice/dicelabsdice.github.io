@@ -7,6 +7,27 @@
 	const timers = new Set();
 	const flashes = [];
 	const pairs = [...header.querySelectorAll('.vision-copy-pair')];
+	const measuringContext = document.createElement('canvas').getContext('2d');
+	function fitHeading(pair) {
+		const alternate = pair.querySelector('h2.vision-alternate');
+		if (!alternate || !measuringContext) return;
+		const style = getComputedStyle(alternate);
+		const text = alternate.textContent.toLocaleUpperCase(document.documentElement.lang);
+		measuringContext.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+		const spacing = parseFloat(style.letterSpacing) || 0;
+		const width = measuringContext.measureText(text).width + Math.max(0, Array.from(text).length - 1) * spacing;
+		alternate.style.setProperty('--vision-glitch-scale', Math.min(1, Math.max(1, pair.clientWidth - 8) / Math.max(1, width)));
+	}
+	// CSS copies only the alternate text; never duplicate the destructible DOM.
+	for (const pair of pairs) {
+		const alternate = pair.querySelector('.vision-alternate');
+		const syncGlitchText = () => { alternate.dataset.glitchText = alternate.textContent; fitHeading(pair); };
+		syncGlitchText();
+		new MutationObserver(syncGlitchText).observe(alternate, { childList: true, characterData: true, subtree: true });
+	}
+	const headingSize = new ResizeObserver(() => pairs.forEach(fitHeading));
+	pairs.forEach(pair => headingSize.observe(pair));
+	document.fonts.ready.then(() => pairs.forEach(fitHeading));
 	let visible = false, initialPending = true, stopped = section.dataset.visionInteraction === 'active';
 	const eligible = () => visible && !document.hidden && !preference.matches && !stopped;
 	function clear() {

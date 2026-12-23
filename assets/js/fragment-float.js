@@ -32,8 +32,8 @@
 			function protectRest(s) {
 				walls(s);
 				const box = scene.getBoundingClientRect(), t = title.getBoundingClientRect(), h = halfSize(s);
-				const left = t.left - box.left - 7, right = t.right - box.left + 7;
-				const top = t.top - box.top - 7, bottom = t.bottom - box.top + 7;
+				const left = t.left - box.left - 35, right = t.right - box.left + 35;
+				const top = t.top - box.top - 35, bottom = t.bottom - box.top + 35;
 				if (s.x + h.x > left && s.x - h.x < right && s.y + h.y > top && s.y - h.y < bottom) {
 					const choices = [{x:left-h.x,y:s.y}, {x:right+h.x,y:s.y}, {x:s.x,y:top-h.y}, {x:s.x,y:bottom+h.y}];
 					const inside = choices.filter(p => p.x-h.x >= 0 && p.x+h.x <= box.width && p.y-h.y >= 0 && p.y+h.y <= box.height);

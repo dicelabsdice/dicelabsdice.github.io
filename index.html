@@ -24,9 +24,11 @@
 		<link rel="stylesheet" href="assets/css/hero-explosion.css?v=20261219-3" />
 		<link rel="stylesheet" href="assets/css/section-borders.css?v=20261219-8" />
 		<link rel="stylesheet" href="assets/css/mobile-layout.css?v=20261221-6" />
+		<link rel="preload" href="assets/fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin />
+		<link rel="stylesheet" href="assets/css/studio-refresh.css?v=20261223-release1" />
 		<script src="assets/js/home-motion.js?v=20261221-touch2"></script>
-		<script src="assets/js/fragment-float.js?v=20261219-3" defer></script>
-		<script src="assets/js/hero-explosion.js?v=20261219-3" defer></script>
+		<script src="assets/js/fragment-float.js?v=20261223-clearance" defer></script>
+		<script src="assets/js/hero-explosion.js?v=20261223-cleanup" defer></script>
 		<script src="assets/js/vendor/matter.min.js?v=0.20.0" defer></script>
 		<script src="assets/js/home-physics.js?v=20261217-twelve-dice2" defer></script>
 		<script src="assets/js/intro-binary.js?v=20261219-4" defer></script>
@@ -34,7 +36,7 @@
 		<script src="assets/js/section-contour.js?v=20261219-5" defer></script>
 		<script src="assets/js/section-borders.js?v=20261219-5" defer></script>
 		<script src="assets/js/vision-destructible.js?v=20261221-touch2" defer></script>
-		<script src="assets/js/vision-flicker.js?v=20261221-1" defer></script>
+		<script src="assets/js/vision-flicker.js?v=20261223-heading1" defer></script>
 		<script src="assets/js/circuit-interaction.js?v=20261221-mux-perimeter" defer></script>
 		<script src="assets/js/content-circuit.js?v=20261221-5" defer></script>
 		<script src="assets/js/content-cards.js?v=20261217-2" defer></script>
@@ -74,6 +76,7 @@
 
 					<!-- Nav -->
 						<nav id="nav">
+							<a class="studio-brand" href="#header" aria-label="DICE LABS - Keep rolling" aria-hidden="true" tabindex="-1"><img src="images/logo-blanco.png?v=20260902" alt="" width="38" height="38" /><span>DICE LABS<small>KEEP ROLLING</small></span></a>
 							<ul>
 								<li class="current"><a href="#intro" class="nav-control"><svg class="nav-icon nav-icon-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10 12 2l10 8-1.8 2.2L19 11.3V22h-5v-7h-4v7H5V11.3l-1.2.9Z" /></svg><span class="nav-label" data-i18n="nav.home">Inicio</span></a></li>
 								<li><a href="#main" class="nav-control"><svg class="nav-icon nav-icon-filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm5.5 4.5-3.2 7.8-7.8 3.2 3.2-7.8Z" /></svg><span class="nav-label" data-i18n="nav.whatsNext">Vision</span></a></li>
@@ -109,17 +112,15 @@
 					<div class="container">
 						<p class="style1" data-i18n="intro.lead">Laboratorio digital independiente para apps, sitios y herramientas creativas.</p>
 						<div class="intro-heading">
-							<p class="style2" data-i18n="intro.headline">
-								DICE LABS construye<br class="mobile-hide" />
-								apps, landings y experimentos digitales
+							<p class="style2">
+								<span class="intro-title-first-line"><span class="intro-wordmark">DICE LABS</span> <span class="intro-title-verb" data-i18n="intro.verb">construye</span></span>
+								<span class="intro-title-copy" data-i18n="intro.headline">apps, landings y <span class="intro-outline">experimentos digitales</span></span>
 							</p>
 							<input id="intro-binary-scale" class="intro-binary-scale" aria-label="Tama&#241;o de los d&#237;gitos" type="range" min="1" max="100" step="1" value="75" />
 						</div>
 						<p class="style3" data-i18n="intro.body">
-							Este dominio sera el punto de encuentro para piezas digitales que pueden crecer y evolucionar de forma independiente:
-							aplicaciones para <strong>Android</strong>, aplicaciones para <strong>Windows</strong>, aplicaciones <strong>web</strong>, landing pages,
-							publicaciones, experimentos y documentaciones. Sus canales de distribucion y acceso viviran dentro de <strong>dice-labs.com</strong>.
-							La demo de la primera pieza ya esta en linea y el resto tambien ira creciendo desde aqui.
+							Apps para <strong>Android</strong>, <strong>Windows</strong> y <strong>web</strong>, landings y herramientas creativas.
+							Cada proyecto tiene su propio espacio; aqui encontraras sus descargas, demos y documentacion.
 						</p>
 						<ul class="actions">
 							<li><a href="https://dice-labs.com/apps/sliding-tiles/demo/" class="button style3 large" data-i18n="intro.primary">Ver demo 1&deg; juego</a></li>
@@ -290,7 +291,7 @@
 			<script src="assets/js/browser.min.js"></script>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
-			<script src="assets/js/dice-labs-site.js?v=20261221-6"></script>
+			<script src="assets/js/dice-labs-site.js?v=20261223-intro2"></script>
 			<script src="assets/js/main.js?v=20261221-6"></script>
 
 	</body>
