@@ -522,7 +522,7 @@ html[data-theme="light"] .tiles article > a .content {
 	line-height: 1.35;
 	letter-spacing: 0.28em;
 	color: var(--tile-text);
-	text-shadow: -1px 1px 0 rgba(0, 0, 0, .9), 0 1px 4px rgba(0, 0, 0, .8);
+	text-shadow: -1px 1px 0 rgba(0, 0, 0, .9), 1px -1px 0 rgba(0, 0, 0, .9), 0 1px 4px rgba(0, 0, 0, .8);
 }
 
 .tiles article > a .content {
@@ -535,7 +535,7 @@ html[data-theme="light"] .tiles article > a .content {
 
 .tiles article > a .content p {
 	margin-bottom: 0;
-	text-shadow: -1px 1px 0 rgba(0, 0, 0, .9), 0 1px 4px rgba(0, 0, 0, .8);
+	text-shadow: -1px 1px 0 rgba(0, 0, 0, .9), 1px -1px 0 rgba(0, 0, 0, .9), 0 1px 4px rgba(0, 0, 0, .8);
 }
 
 .tiles article.app-card.is-card-active {
